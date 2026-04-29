@@ -1,0 +1,15 @@
+# Solar API runtime
+openai==1.52.2
+httpx>=0.23.0,<0.28
+
+# Data handling and config
+pandas>=2.2.2
+PyYAML>=6.0.1
+tqdm>=4.66.6
+
+# Dev scoring and dynamic few-shot retrieval
+rouge>=1.0.1
+scikit-learn>=1.4.2
+
+# Notebook kernel
+ipykernel>=6.29.5

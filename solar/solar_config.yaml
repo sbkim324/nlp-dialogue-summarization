@@ -1,0 +1,67 @@
+general:
+  data_path: ../data/
+
+solar:
+  api_key: ''
+  api_key_env: UPSTAGE_API_KEY
+  env_path: ../.env
+  base_url: https://api.upstage.ai/v1
+  model: solar-pro3
+  temperature: 0.2
+  top_p: 0.3
+  max_tokens: 130
+  timeout: 60
+  max_retries: 5
+  retry_base_delay: 2.0
+  retry_max_delay: 60.0
+  requests_per_minute: 60
+  result_path: ./prediction_solar/
+  checkpoint_every: 20
+  resume: true
+
+prompt:
+  system_prompt: |-
+    너는 대회용 한국어 대화 요약기다. 입력 대화의 핵심 사건, 의도, 결정, 후속 행동만 관찰자 시점의 공식 문체로 간결하게 요약한다. 대화에 명시된 사실만 사용하고, 실제 이름과 #Person# 및 개인정보 마스킹 토큰은 원문 기준으로 보존한다. 출력은 요약문만 작성한다.
+  use_system_competition_context: false
+  competition_context: |-
+    정답 요약문 작성 기준:
+    - 대회의 가장 중요한 정보를 전달한다.
+    - 대화 길이의 20% 이내로 간략하게 작성한다.
+    - 대화 내에서 중요한 명명된 개체를 보존한다.
+    - 관찰자의 관점에서 화자의 의도를 이해하고 작성한다.
+    - 은어나 약어 없이 공식적으로 사용되는 언어로 작성한다.
+  use_rouge_hint: true
+  rouge_hint: |-
+    참조 요약과 겹칠 수 있는 핵심 명사, 동사, 화자 토큰을 보존하고 간결하게 작성한다.
+  target_char_min: 60
+  target_char_max: 105
+  summary_max_sentences: 2
+  concise_policy: |-
+    기본은 1문장으로 작성한다.
+    서로 다른 핵심 사건, 결정, 요청, 후속 행동이 2개 이상일 때만 2문장까지 허용한다.
+    인사, 감사, 반복 확인, 사소한 배경 설명은 제외한다.
+  name_policy: |-
+    대화 원문에 실제 이름이 명확히 나온 인물은 그 이름을 사용한다.
+    실제 이름이 없거나 지칭이 불명확한 인물은 #Person1#, #Person2# 토큰을 유지한다.
+    #Person 토큰을 임의의 이름으로 바꾸지 않는다.
+    이름과 화자 토큰의 대응을 새로 추측하지 않는다.
+
+few_shot:
+  static_fnames:
+    - train_3437
+  dynamic_count: 3
+  max_total: 4
+  seed: 42
+  analyzer: char_wb
+  ngram_min: 2
+  ngram_max: 5
+  min_df: 2
+  max_features: 50000
+  fetch_k: 30
+
+postprocess:
+  remove_tokens:
+    - <usr>
+    - <s>
+    - </s>
+    - <pad>
