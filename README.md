@@ -56,9 +56,9 @@
 │
 ├── 5_20/                            # pko-t5-base 기반 주요 실험 폴더
 │
-├── 4_07/                            # Qwen3 기반 LLM fine-tuning 실험 폴더
+├── 7_01/                            # Qwen3 기반 LLM fine-tuning 실험 폴더
 │
-├── ensemble#5/                      # 최종 ensemble 제출 실험 폴더
+├── ensemble/                      # 최종 ensemble 제출 실험 폴더
 │
 ├── .gitignore                       # Git 추적 제외 파일 설정
 └── README.md                        # 프로젝트 설명 문서
